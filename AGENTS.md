@@ -34,7 +34,7 @@ Production builds switch the word-list loader to Vercel Blob, so a complete buil
 ## Architecture
 
 ### Tech Stack
-- **Next.js 16.4.2** — App Router with `reactCompiler: true` and `cacheComponents: true`
+- **Next.js 16.5.0** — App Router with `reactCompiler: true` and `cacheComponents: true`
 - **React 19** with React Compiler (automatic memoization via `babel-plugin-react-compiler`) — do not add `useMemo`/`useCallback` manually
 - **Tailwind CSS 4** — utility-first only; minimize arbitrary CSS. Configuration is CSS-first in `src/app/globals.css` (`@theme`; there is no `tailwind.config.ts`) and class scanning is limited to `src/` via `source("..")`. The `--text-*--line-height` overrides there keep v3's rem line-heights so arbitrary sizes such as `text-[9px]` inherit the parent's absolute line-height; re-check those elements before removing them
 - **TypeScript 5** strict mode — import alias `@/` maps to `src/`
@@ -92,7 +92,7 @@ Validate that snapshots are nonempty, contain at most `TODAY_WORDS_COUNT` unique
 - Emit JSON-LD only through `serializeJsonLd()` from `src/lib/json-ld.ts`, never bare `JSON.stringify`: it leaves `</script>` intact, and word-detail JSON-LD carries Gemini/Redis-sourced text.
 - Navigation links use `prefetch={false}` site-wide to reduce Vercel Edge Requests. Use the existing `WordLinkPending` pattern (via `useLinkStatus`) for click-feedback on links that need a loading pulse.
   - Counterintuitive gotcha: on Suspense-streaming pages (e.g. `/words/[word]`, where `page.tsx` wraps the data fetcher in `<Suspense fallback={<Loading />}>`), `prefetch={false}` *disables* the instant `loading.tsx` skeleton — prefetch is what caches the loading shell so it can render on click. Without prefetch the router keeps the current page until the response starts arriving: on a fast network the skeleton is skipped, while on a slow network it still appears once the RSC response arrives, ahead of the page's JS chunks — but only if the loading UI contains no Client Components (`next/link` included), which wait for those chunks too. `/mypage/loading.tsx` relies on this, so its TOP link is a plain `<a>`. Enable prefetch only when you intentionally want that fallback to show on click.
-  - `next.config.ts` sets `partialPrefetching: false` on purpose (added in Next.js 16.3; leaving it unset under `cacheComponents` logs a warning). It keeps the previous prefetch behavior. Turning it on changes what default and `prefetch={true}` links download, so follow `node_modules/next/dist/docs/01-app/02-guides/adopting-partial-prefetching.md` before flipping it. The option is slated for removal in the next major, when Partial Prefetching becomes always-on.
+  - `next.config.ts` sets `partialPrefetching: false` on purpose (added in Next.js 16.3; leaving it unset under `cacheComponents` logs a warning). It keeps the previous prefetch behavior. Turning it on changes what default and `prefetch={true}` links download, so follow `node_modules/next/dist/docs/app/guides/adopting-partial-prefetching.md` before flipping it. The option is slated for removal in the next major, when Partial Prefetching becomes always-on.
 
 ### Supabase Auth and Favorites Sync
 
@@ -249,3 +249,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->
