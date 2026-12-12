@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { SITE_EDITION_YEAR } from "./site-edition";
 
 const SITE_URL = "https://www.toeic-words.com";
-const SHARE_IMAGE = "/opengraph-image";
+// 共有画像には年版の表示が入る。URL に年を付け、年版を切り替えたときに SNS のキャッシュも切り替える。
+export const SHARE_IMAGE = `/opengraph-image?v=${SITE_EDITION_YEAR}`;
 
 export function createPublicPageMetadata({
   pathname,

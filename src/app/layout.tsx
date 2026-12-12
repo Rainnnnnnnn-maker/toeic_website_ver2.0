@@ -8,6 +8,7 @@ import { Footer } from "@/components/common/Footer";
 import { CookieConsentGate } from "@/components/common/CookieConsentGate";
 import { A8AdBanner728x90 } from "@/components/common/A8AdBanner";
 import { GoogleAnalyticsGate } from "@/components/common/GoogleAnalyticsGate";
+import { SHARE_IMAGE } from "@/lib/public-page-metadata";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/opengraph-image",
+        url: SHARE_IMAGE,
         width: 1200,
         height: 630,
         alt: "TOEIC重要単語",
@@ -63,7 +64,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "TOEIC重要単語",
     description: "TOEIC学習向け英単語1,300語以上を3段階に整理。解説・例文、類義語、発音、学習・復習機能を無料で利用できます。",
-    images: ["/opengraph-image"],
+    images: [SHARE_IMAGE],
   },
 };
 

@@ -1,6 +1,6 @@
 # TOEIC重要単語（toeic_website_ver2.0）技術ドキュメント
 
-最終更新日: 2026-12-06
+最終更新日: 2026-12-09
 
 ### SEO・コンテンツ改善の初回対応（2026-10-02）
 
@@ -684,7 +684,8 @@
   * 単語別OGP画像 `src/app/words/[word]/opengraph-image.tsx`（各単語のタイトル＋日本語訳を描画）
   * **OGP画像のActive CPU対策**：`cacheComponents: true` の環境では metadata image route（`opengraph-image`）がビルド時にプリレンダリングされず、`generateStaticParams` / `dynamicParams = false` を付けても動的（ƒ）のままになる。そのため単語別OGPルートは両者を**持たない**。付けても出力は1枚も生まれない一方で、ビルドの静的生成対象だけが単語数ぶん増える（1,422 → 2,798ページ）ため、ローカルビルドが実測で静的生成 9.1s → 28.2s、全体 17s → 35s、macOSの圧縮メモリ 4.7GB → 11.4GB、swapin 1.4万 → 20万回まで悪化していた。未知スラッグの排除は Function 内の `getWordBySlug` チェックで代替し、画像を描かず `OG_IMAGE_NOT_FOUND_CACHE_CONTROL`（`s-maxage=3600`）付きの404を返す。データアクセスを一切持たない最小構成でも ƒ になること、`prerender-manifest.json` 上のOGPルートが0件であることを実測で確認済み。`export const revalidate` も同環境では無効。OGP画像1枚の生成は Satori のレイアウト計算と resvg による 1200x630 PNG のラスタライズを伴い Active CPU を大きく消費するため、放置するとリクエスト数に比例してCPUを焼く（Vercel Fluid の Active CPU 逼迫の主因）。対策として `OG_IMAGE_CACHE_CONTROL`（`src/lib/og-utils.ts`）を両OGPルートのレスポンスヘッダに付与し、CDN側で保持してFunction実行を「エッジごとに一度」まで畳む。`s-maxage` は単語詳細キャッシュ（`WORD_CACHE_TTL_DAYS` 既定30日／`cacheLife("max")`）と歩調を合わせた30日、期限切れ後も `stale-while-revalidate` で配信を止めない。あわせて `loadGoogleFont` を `'use cache'`（`cacheTag('og-font')` + `cacheLife('max')`）にし、画像生成ごとに発生していた Google Fonts への往復2回を除去した
   * **OGPフォントキャッシュのOOM対策**：`loadGoogleFont` は Google Fonts の `text=` を付けない安定したフルTTF URLを両OGPで共有する。サーバー向け truetype は `text=` が違っても実体が同じ約7MBのフォントだが、URL／キャッシュキーは文字列ごとに変わる。単語数分を保持した実測キャッシュは約10GBまで膨張しVercelの8GBビルドでOOMになったため、安定URL化してフォントキャッシュを1エントリへ集約する
-  * `src/lib/public-page-metadata.ts` はトップ、単語一覧、学習モード、今日の単語、聞き流し、ガイドで使用する。ページ固有のタイトル・説明・正規URLをOpen GraphとTwitterカードにも反映し、共有画像はトップのOGP画像を使う。
+  * `src/lib/public-page-metadata.ts` はトップ、単語一覧、学習モード、今日の単語、聞き流し、ガイドで使用する。ページ固有のタイトル・説明・正規URLをOpen GraphとTwitterカードにも反映し、共有画像はトップのOGP画像を使う。共有画像のURLには年版の年を `?v=<年>` として付け、年版を切り替えるとSNSのキャッシュも切り替わるようにする。
+  * トップ・単語一覧のタイトルや見出し、トップOGP画像に出す「〇年版」の年は `src/lib/site-edition.ts` の定数で一元管理する。サイト開設日・規約の制定日・記事の日付などの過去の日付は対象外。
   * robots は `src/app/robots.ts` で生成する。公開ページのsitemapと更新日の扱いは「4.3.5 サイトマップ生成」に記載する。
   * 学習ガイドは `status: "published"` の記事を一覧・`generateStaticParams`・関連記事・sitemapへ出す。下書きの直接URLは404を返す。
   * manifest `src/app/manifest.ts` (PWA対応)
