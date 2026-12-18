@@ -125,7 +125,7 @@ sonar.typescript.tsconfigPath=tsconfig.json
       - run: npm ci
       - run: npm run lint --if-present
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
@@ -235,7 +235,7 @@ sonar.coverage.exclusions=src/app/**,src/components/**,src/context/**,src/hooks/
       # ── SonarCloud ─────────────────────────────────────────────────────────
       # test:coverage で lcov.info を生成してから SonarCloud にアップロードする（手順4実施済み）
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
@@ -251,13 +251,15 @@ sonar.coverage.exclusions=src/app/**,src/components/**,src/context/**,src/hooks/
 
       # SonarCloud Scan（上記ステップの後に追加）
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 ```
 
-> `sonarqube-scan-action@v5` は SonarCloud・SonarQube 両対応の公式アクション。  
+> `sonarqube-scan-action` は SonarCloud・SonarQube 両対応の公式アクション。
 > `sonar-project.properties` を自動で読み込むため、追加の引数は不要。
+>
+> タグは付け替えられるため、`uses` は完全なコミット SHA で固定し、版名をコメントに残す。更新するときは [Releases](https://github.com/SonarSource/sonarqube-scan-action/releases) で新しいタグを選び、`git ls-remote --tags https://github.com/SonarSource/sonarqube-scan-action` でタグと SHA の対応を確認してから両方を書き換える。v5 以前はサポートが終了しており、CI に脆弱性の警告が出る。
 
 ---
 
