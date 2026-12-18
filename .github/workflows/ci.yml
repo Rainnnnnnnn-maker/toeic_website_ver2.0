@@ -130,7 +130,8 @@ jobs:
       - run: npm ci
       - run: npm run test:coverage
       - name: SonarCloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        # タグは付け替えられるため完全な SHA で固定する（タグ名はコメントで管理）
+        uses: SonarSource/sonarqube-scan-action@df8fcbf68e4d0aa897a60b23717c13dec6bfe079 # v9.0.0
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
