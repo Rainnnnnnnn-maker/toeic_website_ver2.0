@@ -1449,5 +1449,94 @@
         "preliminary stage"
       ]
     }
+  },
+  "former": {
+    "updatedAt": "2026-12-19",
+    "method": "ai-assisted",
+    "note": "the former の訳を「前者」に訂正し、the latter との使い分けを例文で示しました。",
+    "sources": [
+      "https://dictionary.cambridge.org/ja/dictionary/english-japanese/former",
+      "https://dictionary.cambridge.org/ja/dictionary/english-japanese/latter"
+    ],
+    "detail": {
+      "word": "former",
+      "pronunciation": "/ˈfɔːr.mɚ/",
+      "meanings": [
+        {
+          "partOfSpeech": "形容詞",
+          "meaning": "以前の、かつての、元の。",
+          "detailedMeanings": [
+            {
+              "number": 1,
+              "definition": "過去にその役職に就いていた人や、以前その状態にあったものを表す。",
+              "example": "My former manager now works in Singapore.",
+              "exampleJapanese": "以前の上司は今、シンガポールで働いている。",
+              "context": "以前の職場や役職について話すとき",
+              "frequency": "",
+              "synonyms": [
+                "previous",
+                "past"
+              ],
+              "grammarPattern": "former + 名詞"
+            }
+          ]
+        },
+        {
+          "partOfSpeech": "名詞",
+          "meaning": "前者（the former）。",
+          "detailedMeanings": [
+            {
+              "number": 1,
+              "definition": "二人の人物や二つの物事のうち、先に挙げたほうを指す。",
+              "example": "We considered Osaka and Tokyo for the conference and chose the former.",
+              "exampleJapanese": "会議の開催地として大阪と東京を検討し、前者の大阪を選んだ。",
+              "context": "二つの候補のうち、どちらを選んだか伝えるとき",
+              "frequency": "",
+              "synonyms": [
+                "the first of the two"
+              ],
+              "grammarPattern": "the former"
+            }
+          ]
+        }
+      ],
+      "wordForms": [
+        {
+          "form": "formerly",
+          "type": "副詞形"
+        }
+      ],
+      "synonyms": [
+        "previous",
+        "past",
+        "earlier"
+      ],
+      "nuance": "「Osaka and Tokyo」の順に挙げると、the former（前者）は大阪、the latter（後者）は東京を指します。順番を逆にすると、the former は東京を指します。",
+      "toeicExamples": [
+        {
+          "english": "A former colleague sent me the job posting.",
+          "japanese": "以前の同僚が求人情報を送ってくれた。"
+        },
+        {
+          "english": "The museum is housed in a former bank.",
+          "japanese": "その博物館は、かつて銀行だった建物の中にある。"
+        },
+        {
+          "english": "We offer standard delivery and express delivery. The former is free.",
+          "japanese": "通常配送と速達便をご用意しています。前者は無料です。"
+        },
+        {
+          "english": "The hotel has a café and a restaurant. The former opens at seven and the latter at noon.",
+          "japanese": "ホテルにはカフェとレストランがある。前者は7時に、後者は正午に開店する。"
+        }
+      ],
+      "englishDefinition": "Former describes a past role or state. The former refers to the first of two people or things just mentioned.",
+      "japaneseTranslation": "以前の、前の、かつての、前者",
+      "collocations": [
+        "former colleague",
+        "former employee",
+        "former president"
+      ]
+    }
   }
 }
