@@ -89,7 +89,7 @@ TOEIC語彙ラボ is a comprehensive web application for learning essential TOEI
 
 ### Prerequisites
 
-- Node.js 24+ (`package.json` requires `>=24`; CI uses Node.js 24)
+- Node.js 24.x (`package.json` pins `engines.node` to `24.x`, which Vercel and CI both use; Node.js 26.0.0–26.15.0 is affected by CVE-2026-143945)
 - npm
 
 ### Installation

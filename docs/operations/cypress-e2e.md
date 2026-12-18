@@ -20,7 +20,7 @@ GitHub Actionsの `nodejs-e2e` はPR・push・手動実行時にChromeで実行�
 
 ## 実データを使うローカル実行
 
-Node.js 24以上で `npm ci` を実行する（初回はCypress本体もダウンロードされる）。
+Node.js 24.xで `npm ci` を実行する（初回はCypress本体もダウンロードされる）。
 既存の `.env.local` と `__words__/word.txt`・`word_mid.txt`・`word_high.txt` を準備する。
 単語詳細は通常の `getWordDetail` 経由で取得するためRedis接続が必要で、未キャッシュの単語はGemini生成が発生する。ブラウザの `cy.intercept` でサーバー側の外部呼び出しは置き換えていない。
 

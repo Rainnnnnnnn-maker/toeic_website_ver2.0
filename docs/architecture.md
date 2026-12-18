@@ -1,6 +1,6 @@
 # TOEIC重要単語（toeic_website_ver2.0）技術ドキュメント
 
-最終更新日: 2026-12-06
+最終更新日: 2026-12-18
 
 ### SEO・コンテンツ改善の初回対応（2026-10-02）
 
@@ -105,13 +105,15 @@
 
 #### 開発（ローカル）
 
-* ソフトウェア: Node.js 24以上（`package.json` の `engines.node` は `>=24`、CIは24）、npm（`package-lock.json`に基づき `npm ci` を推奨）
+* ソフトウェア: Node.js 24.x（`package.json` の `engines.node` は `24.x`、CIも24）、npm（`package-lock.json`に基づき `npm ci` を推奨）
 
 * ハードウェア: Node.js/Next.jsの開発サーバが動作する一般的なPC
 
 #### 本番（推奨）
 
 * Vercel等のNext.js実行環境（リポジトリにはVercel用ワークフローが同梱）
+
+* Node.js 24.x: Vercel は `engines.node` の範囲に合う最新メジャーで動かすため、`>=24` のような上限なしの指定だと 26.x に上がる。Node.js 26.0.0〜26.15.0 は CVE-2026-143945（`JSON.parse()` のメモリ破壊、認証なしでリクエスト本文から到達可能）の影響を受けるので `24.x` に固定している。26.x へ上げるときは 26.15.1 以上が実行環境に届いていることを確認する
 
 ### 2.2 動作環境条件
 
