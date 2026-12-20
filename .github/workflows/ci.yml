@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: "^26.15.1"
           cache: npm
       - uses: actions/cache@v4
         with:
@@ -62,7 +62,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: "^26.15.1"
           cache: npm
       - run: npm ci
 
@@ -86,7 +86,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: "^26.15.1"
           cache: npm
       - run: npm ci
       - run: npm run lint
@@ -102,7 +102,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: "^26.15.1"
           cache: npm
       - run: npm ci
       # 型エラー・本番ビルド破壊を CI で検知する（Gemini API Key 無しでも型チェックは通る）
@@ -125,7 +125,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
-          node-version: 24
+          node-version: "^26.15.1"
           cache: npm
       - run: npm ci
       - run: npm run test:coverage
@@ -144,7 +144,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      NODE_VERSION: "24"
+      NODE_VERSION: "^26.15.1"
       TYPESCRIPT_SOURCE_DIR: "src"
 
     steps:
@@ -182,7 +182,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      NODE_VERSION: "24"
+      NODE_VERSION: "^26.15.1"
 
     steps:
       - name: Checkout
