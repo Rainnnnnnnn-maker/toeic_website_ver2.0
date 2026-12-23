@@ -7,6 +7,7 @@ import { FavoritesProvider } from "@/context/FavoritesContext";
 import { Footer } from "@/components/common/Footer";
 import { CookieConsentGate } from "@/components/common/CookieConsentGate";
 import { A8AdBanner728x90 } from "@/components/common/A8AdBanner";
+import { ChristmasTheme } from "@/components/common/ChristmasTheme";
 import { GoogleAnalyticsGate } from "@/components/common/GoogleAnalyticsGate";
 import "./globals.css";
 
@@ -80,6 +81,7 @@ export default function RootLayout({
   return (
     <html lang="ja">
       <body>
+        <ChristmasTheme />
         <AuthProvider>
           <FavoritesProvider>
             <div className="flex min-h-screen flex-col">
