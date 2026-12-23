@@ -1,0 +1,133 @@
+/* 期間限定のクリスマス背景（ChristmasTheme.tsx）。表示中だけ効くよう、すべて .christmas-theme を起点にする。 */
+
+/* 各ページのラッパーが持つ不透明な背景を消し、背後の固定レイヤーを見せる。 */
+body:has(.christmas-theme) [class*="bg-[radial-gradient(circle_at_top"] {
+  background-image: none;
+}
+
+.christmas-theme {
+  --christmas-day: linear-gradient(#c6e9fd, #d9effb 55%, #ebf6fd);
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--christmas-day);
+}
+
+/*
+  ダークモードで暗くなるのは、固有の背景を持たない情報ページとフッターだけ。
+  それ以外のページは常に濃い文字色なので、明るい背景のままにする。
+*/
+@media (prefers-color-scheme: dark) {
+  .christmas-theme {
+    background: linear-gradient(#071425, #0d2238);
+  }
+
+  body:has([class*="bg-[radial-gradient(circle_at_top"]) .christmas-theme {
+    background: var(--christmas-day);
+  }
+
+  body:has(.christmas-theme) footer {
+    background: var(--background);
+  }
+
+  body:not(:has([class*="bg-[radial-gradient(circle_at_top"])) .christmas-ground {
+    display: none;
+  }
+
+  /* 白い雪が明るい文字色と重なっても読めるように薄くする。 */
+  body:not(:has([class*="bg-[radial-gradient(circle_at_top"])) .christmas-flake {
+    opacity: 0.35;
+  }
+}
+
+.christmas-garland {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 30px;
+  z-index: -9;
+  pointer-events: none;
+}
+
+.christmas-ground {
+  position: absolute;
+  inset: auto -10% -60px;
+  height: 120px;
+  border-radius: 50% 50% 0 0;
+  background: #fff;
+}
+
+/* 本文（最大 960px 前後）の下に潜って文字を読みにくくしないよう、左右に余白がある幅でだけ出す。 */
+.christmas-tree {
+  display: none;
+  position: absolute;
+  bottom: 24px;
+  width: 130px;
+}
+
+.christmas-tree-left {
+  left: calc((50vw - 512px) / 2 - 65px);
+}
+
+.christmas-tree-right {
+  right: calc((50vw - 512px) / 2 - 65px);
+}
+
+@media (min-width: 1320px) {
+  .christmas-tree {
+    display: block;
+  }
+}
+
+.christmas-flake {
+  position: absolute;
+  top: -32px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  animation:
+    christmas-fall var(--flake-duration) linear var(--flake-delay) infinite,
+    christmas-sway 4s ease-in-out var(--flake-delay) infinite alternate;
+}
+
+.christmas-flake-dot {
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 3px rgb(56 120 165 / 0.6);
+}
+
+.christmas-flake-crystal {
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg id='a' stroke='%237fb4d6' stroke-width='3.4'%3E%3Cpath id='p' d='M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.6l4.1-1.1L6.6 5.4M20.4 13.4l-4.1 1.1 1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.1M6.6 18.6l1.1-4.1-4.1-1.1'/%3E%3C/g%3E%3Cuse href='%23p' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+
+@keyframes christmas-fall {
+  to {
+    transform: translateY(calc(100lvh + 64px)) rotate(300deg);
+  }
+}
+
+@keyframes christmas-sway {
+  from {
+    translate: calc(var(--flake-sway) * -1);
+  }
+  to {
+    translate: var(--flake-sway);
+  }
+}
+
+/* 狭い画面では密度と描画負荷を抑える。 */
+@media (max-width: 639px) {
+  .christmas-flake:nth-of-type(2n) {
+    display: none;
+  }
+}
+
+/* 動きを減らす設定では雪を降らせず、背景だけを残す。 */
+@media (prefers-reduced-motion: reduce) {
+  .christmas-flake {
+    display: none;
+  }
+}
