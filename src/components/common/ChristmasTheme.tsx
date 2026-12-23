@@ -30,7 +30,15 @@ const FLAKES = Array.from({ length: FLAKE_COUNT }, (_, i) => {
   };
 });
 
-const subscribeToNothing = () => () => {};
+// 開いたままのタブでも期限切れで消えるよう、定期的に、またタブに戻った時点で日付を見直す。
+const subscribeToDate = (onChange: () => void) => {
+  const timer = setInterval(onChange, 60_000);
+  document.addEventListener("visibilitychange", onChange);
+  return () => {
+    clearInterval(timer);
+    document.removeEventListener("visibilitychange", onChange);
+  };
+};
 const isChristmasSeason = () => getTodayKey() <= LAST_DATE_KEY;
 // 静的プリレンダーに日付を焼き込まないよう、サーバーでは常に描画しない。
 const getServerSnapshot = () => false;
@@ -72,7 +80,7 @@ function Tree({ className }: { className: string }) {
 }
 
 export function ChristmasTheme() {
-  const isVisible = useSyncExternalStore(subscribeToNothing, isChristmasSeason, getServerSnapshot);
+  const isVisible = useSyncExternalStore(subscribeToDate, isChristmasSeason, getServerSnapshot);
   if (!isVisible) return null;
 
   return (
