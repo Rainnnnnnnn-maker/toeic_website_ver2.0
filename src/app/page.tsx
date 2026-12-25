@@ -14,9 +14,10 @@ import { getLatestGuideArticles,PUBLISHED_GUIDE_ARTICLE_COUNT} from "@/data/guid
 import { TODAY_WORDS_COUNT } from "@/lib/word-select";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { createPublicPageMetadata } from "@/lib/public-page-metadata";
+import { SITE_EDITION_LABEL, SITE_EDITION_YEAR } from "@/lib/site-edition";
 import { HomeScrollReveal } from "@/components/features/home/HomeScrollReveal";
 
-const homeTitle = "TOEIC 重要単語【2026年版】600点・730点・800点向け｜詳しい解説付き無料単語帳";
+const homeTitle = `TOEIC 重要単語【${SITE_EDITION_LABEL}】600点・730点・800点向け｜詳しい解説付き無料単語帳`;
 const homeDescription = `TOEIC学習向けの英単語1,300語以上を、目標スコアの目安から探せる無料単語帳。意味・ビジネス例文・発音に加え、フラッシュカード、日替わりの${TODAY_WORDS_COUNT}語、学習ガイドが使えます。`;
 const homeRevealDelays = [undefined, "short", "long"] as const;
 
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
     description: homeDescription,
   }),
   title: { absolute: homeTitle },
-  keywords: ["TOEIC 重要単語", "TOEIC 単語帳", "TOEIC 英単語", "2026年", "無料", "アプリ", "600点", "730点", "800点"],
+  keywords: ["TOEIC 重要単語", "TOEIC 単語帳", "TOEIC 英単語", `${SITE_EDITION_YEAR}年`, "無料", "アプリ", "600点", "730点", "800点"],
 };
 
 async function TodayRecommendedWordsSection() {
@@ -59,7 +60,7 @@ function buildFaqEntries({
 }: Awaited<ReturnType<typeof getHomeWordData>>) {
   return [
     {
-      name: "このサイトの2026年版TOEIC単語リストとは？",
+      name: `このサイトの${SITE_EDITION_LABEL}TOEIC単語リストとは？`,
       text: "TOEIC L&Rの学習で確認したい英単語を、当サイト独自の3段階に整理したリストです。IIBC・ETS公式の頻度表やスコア別語彙表ではないため、模試で見つけた弱点と組み合わせて利用してください。"
     },
     {
@@ -257,7 +258,7 @@ export default function Home() {
         <header className="flex flex-col gap-4">
           <div className="flex flex-col gap-3">
             <p className="text-xs tracking-[0.12em] text-slate-500">TOEIC語彙ラボ · LEVEL UP YOUR SCORE</p>
-            <h1 className="text-[22px] leading-[1.3] text-slate-900 font-bold sm:text-[26px] lg:text-[28px]">【2026年版】TOEIC 重要単語</h1>
+            <h1 className="text-[22px] leading-[1.3] text-slate-900 font-bold sm:text-[26px] lg:text-[28px]">{`【${SITE_EDITION_LABEL}】TOEIC 重要単語`}</h1>
             <p className="text-sm leading-[1.6] text-gray-500">
               TOEIC向けの英単語を目標スコアの目安から探し、意味・ビジネス例文・発音を確認できる無料の単語帳です。
             </p>
@@ -436,7 +437,7 @@ export default function Home() {
         {/* TOEIC最新単語 説明セクション */}
         <section className="mt-12 pt-12 border-t border-slate-200 flex flex-col gap-8">
           <article data-home-reveal="" className="flex flex-col gap-4">
-            <h2 className="text-xl font-bold text-slate-800 mb-2">2026年版の収録語を、ビジネス場面の例文で確認。</h2>
+            <h2 className="text-xl font-bold text-slate-800 mb-2">{`${SITE_EDITION_LABEL}の収録語を、ビジネス場面の例文で確認。`}</h2>
             <p className="text-[15px] leading-[1.8] text-slate-600">
               TOEIC L&amp;R では、オフィス、会議、契約、出張、顧客対応など、さまざまなビジネス場面の英文が扱われます。
               当サイトでは、単語を日本語訳だけでなく、場面と結び付けて確認できるよう例文を掲載しています。
@@ -485,7 +486,7 @@ export default function Home() {
           <p className="text-xs text-slate-500">役に立ったら共有してください</p>
           <SnsShareButtons
             url="https://www.toeic-words.com/"
-            title="【2026年版】TOEIC 重要単語 | 英単語を効率よく学習"
+            title={`【${SITE_EDITION_LABEL}】TOEIC 重要単語 | 英単語を効率よく学習`}
           />
         </div>
       </HomeScrollReveal>

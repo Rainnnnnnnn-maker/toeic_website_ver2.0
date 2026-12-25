@@ -25,8 +25,9 @@ import type { WordLevel } from "@/lib/word-level";
 import { TODAY_WORDS_COUNT } from "@/lib/word-select";
 import { serializeJsonLd } from "@/lib/json-ld";
 import { createPublicPageMetadata } from "@/lib/public-page-metadata";
+import { SITE_EDITION_LABEL, SITE_EDITION_YEAR } from "@/lib/site-edition";
 
-const listTitle = "TOEIC重要単語 一覧【2026年版】1,300語以上をレベル別に検索";
+const listTitle = `TOEIC重要単語 一覧【${SITE_EDITION_LABEL}】1,300語以上をレベル別に検索`;
 
 export const metadata: Metadata = {
   ...createPublicPageMetadata({
@@ -43,7 +44,7 @@ export const metadata: Metadata = {
     "TOEIC 730点 単語",
     "TOEIC 800点 単語",
     "英単語 一覧",
-    "2026年",
+    `${SITE_EDITION_YEAR}年`,
     "無料",
   ],
 };

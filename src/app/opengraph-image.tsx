@@ -1,5 +1,6 @@
 import { ImageResponse } from "next/og";
 import { loadGoogleFont, OG_IMAGE_CACHE_CONTROL } from "@/lib/og-utils";
+import { SITE_EDITION_LABEL } from "@/lib/site-edition";
 
 // `cacheComponents` 環境では `export const revalidate` が無効化されるため指定しない。
 // Active CPU の抑制は OG_IMAGE_CACHE_CONTROL による CDN キャッシュで行う（og-utils.ts 参照）。
@@ -135,7 +136,7 @@ export default async function Image() {
               letterSpacing: "0.04em",
             }}
           >
-            2026年版 · 最新
+            {`${SITE_EDITION_LABEL} · 最新`}
           </div>
         </div>
 
