@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import WordNavigation from "@/components/features/words/WordNavigation";
+import { WordScrollReset } from "@/components/features/words/WordScrollReset";
 import { ShareTargetProvider } from "@/context/ShareTargetContext";
 import { ChevronLeft } from "lucide-react";
 
@@ -15,6 +16,8 @@ export default async function WordLayout({
 
   return (
     <ShareTargetProvider>
+      {/* page 側の Suspense の外に置き、スケルトン表示の段階でスクロールを合わせる */}
+      <WordScrollReset slug={word} />
       <div className="min-h-screen w-full flex justify-center py-8 px-4 pb-10 bg-[radial-gradient(circle_at_top,#99f6e4_0,#f0fdfa_45%,#f8fafc_100%)] sm:py-12 sm:px-6 sm:pb-14 lg:py-16 lg:px-8 lg:pb-18">
         <main className="w-full max-w-[960px] flex flex-col gap-6">
           <Suspense
