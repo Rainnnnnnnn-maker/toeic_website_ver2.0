@@ -1,0 +1,113 @@
+/* 全ページ共通の降雪効果（Snowfall.tsx）。 */
+
+/*
+  各ページのラッパーは不透明な背景を持つため、そのままでは背後の雪が隠れる。
+  背景を同じ見た目のまま ::before に移し、「背景 → 雪 → コンテンツ」の重なりにする。
+*/
+body:has(.snowfall) [class*="bg-[radial-gradient(circle_at_top"] {
+  position: relative;
+  background-image: none;
+}
+
+body:has(.snowfall) [class*="bg-[radial-gradient(circle_at_top"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -20;
+  background: radial-gradient(circle at top, #bae6fd 0, #eff6ff 45%, #f8fafc 100%);
+}
+
+/* 単語詳細 */
+body:has(.snowfall) [class*="bg-[radial-gradient(circle_at_top,#99f6e4"]::before {
+  background: radial-gradient(circle at top, #99f6e4 0, #f0fdfa 45%, #f8fafc 100%);
+}
+
+/* 404 */
+body:has(.snowfall) [class*="bg-[radial-gradient(circle_at_top,#fee2e2"]::before {
+  background: radial-gradient(circle at top, #fee2e2 0, #f9fafb 45%, #ffffff 100%);
+}
+
+.snowfall {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
+  z-index: -10;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -32px;
+  width: var(--flake-size);
+  height: var(--flake-size);
+  animation:
+    snow-fall var(--flake-duration) linear var(--flake-delay) infinite,
+    snow-sway 4s ease-in-out var(--flake-delay) infinite alternate;
+}
+
+/* 小さく不揃いな雪のかけら。白っぽい背景でも見えるよう、結晶と同じ薄い青で縁取る。 */
+.snow-chip {
+  background: center / contain no-repeat;
+}
+
+.snow-chip-0 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M2 5Q4 1 8 3 12 0 15 4 15 9 10 10 4 12 1 9Z' fill='%23fff' stroke='%237fb4d6' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.snow-chip-1 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M5 1Q11 0 14 4 16 9 11 11 7 12 6 8 1 7 2 3Z' fill='%23fff' stroke='%237fb4d6' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.snow-chip-2 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M1 6Q3 2 8 2 14 1 15 5 14 9 9 8 5 11 2 9Z' fill='%23fff' stroke='%237fb4d6' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.snow-chip-3 {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 13'%3E%3Cpath d='M6 1Q11 1 12 5 14 9 9 11 4 12 4 8 1 4 6 1Z' fill='%23fff' stroke='%237fb4d6' stroke-width='1.6'/%3E%3C/svg%3E");
+}
+
+.snow-crystal {
+  background: center / contain no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke-linecap='round'%3E%3Cg id='a' stroke='%237fb4d6' stroke-width='3.4'%3E%3Cpath id='p' d='M12 2v20M3.34 7l17.32 10M20.66 7 3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M3.6 10.6l4.1-1.1L6.6 5.4M20.4 13.4l-4.1 1.1 1.1 4.1M17.4 5.4l-1.1 4.1 4.1 1.1M6.6 18.6l1.1-4.1-4.1-1.1'/%3E%3C/g%3E%3Cuse href='%23p' stroke='%23fff' stroke-width='1.8'/%3E%3C/svg%3E");
+}
+
+/* ダークモードで背景が暗くなるのは、固有の背景を持たない情報ページだけ。文字を邪魔しない濃さに抑える。 */
+@media (prefers-color-scheme: dark) {
+  body:not(:has([class*="bg-[radial-gradient(circle_at_top"])) .snow-chip {
+    opacity: 0.5;
+  }
+
+  body:not(:has([class*="bg-[radial-gradient(circle_at_top"])) .snow-crystal {
+    opacity: 0.35;
+  }
+}
+
+@keyframes snow-fall {
+  to {
+    transform: translateY(calc(100lvh + 64px)) rotate(300deg);
+  }
+}
+
+@keyframes snow-sway {
+  from {
+    translate: calc(var(--flake-sway) * -1);
+  }
+  to {
+    translate: var(--flake-sway);
+  }
+}
+
+/* 狭い画面では密度と描画負荷を抑える。 */
+@media (max-width: 639px) {
+  .snow-flake:nth-of-type(2n) {
+    display: none;
+  }
+}
+
+/* 動きを減らす設定では雪を降らせない。 */
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
